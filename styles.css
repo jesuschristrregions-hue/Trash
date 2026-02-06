@@ -1,8 +1,19 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   font-family: "Inter", system-ui, sans-serif;
-  background: #0b0f14;
-  color: #e6edf3;
+  background: #000;
+  color: #e8f2ec;
+}
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --accent: #8db7a1;
+  --accent-strong: #a7d3ba;
+  --panel: #080a0c;
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: rgba(232, 242, 236, 0.7);
+  --glow: 0 10px 24px rgba(141, 183, 161, 0.35), 0 0 18px rgba(141, 183, 161, 0.3);
 }
 
 * {
@@ -12,13 +23,14 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0b0f14, #151b24);
+  background: #000;
+  font-weight: 400;
 }
 
 .app {
   max-width: 880px;
   margin: 0 auto;
-  padding: 40px 20px 60px;
+  padding: 32px 18px 56px;
   display: grid;
   gap: 24px;
 }
@@ -31,6 +43,7 @@ header {
 h1,
 h2 {
   margin: 0;
+  font-weight: 700;
 }
 
 p {
@@ -39,37 +52,41 @@ p {
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 20px 24px;
+  padding: 20px 22px;
   display: grid;
   gap: 16px;
-  backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 20px 40px rgba(0, 0, 0, 0.6);
 }
 
 .field {
   display: grid;
   gap: 8px;
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .field input {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(0, 0, 0, 0.35);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #050607;
   color: inherit;
+  font-size: 0.95rem;
+  min-height: 44px;
 }
 
-/* Style select elements to match text inputs */
+
 .field select {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(0, 0, 0, 0.35);
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #050607;
   color: inherit;
   appearance: none;
+  min-height: 44px;
 }
 
 .actions {
@@ -82,21 +99,23 @@ button,
 .file-button {
   border-radius: 999px;
   border: none;
-  padding: 10px 18px;
-  font-weight: 600;
-  background: #4f7df3;
-  color: #fff;
+  padding: 12px 20px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #0b120f;
   cursor: pointer;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
-  box-shadow: 0 8px 20px rgba(79, 125, 243, 0.3);
+  box-shadow: var(--glow);
+  min-height: 44px;
+  font-size: 0.95rem;
 }
 
 button.secondary,
 .file-button {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(141, 183, 161, 0.12);
   color: inherit;
-  box-shadow: none;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(141, 183, 161, 0.4);
 }
 
 button:disabled {
@@ -120,11 +139,11 @@ button:hover:not(:disabled),
 }
 
 .muted {
-  color: rgba(230, 237, 243, 0.7);
+  color: var(--muted);
 }
 
 .preview {
-  background: rgba(10, 12, 15, 0.6);
+  background: #050607;
   border-radius: 12px;
   padding: 16px;
   min-height: 180px;
@@ -133,7 +152,7 @@ button:hover:not(:disabled),
   line-height: 1.4;
 }
 
-/* Table / list styles for the following list */
+
 .table-container {
   width: 100%;
   overflow-x: auto;
@@ -149,9 +168,9 @@ button:hover:not(:disabled),
 }
 
 .follower-item {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: #050607;
   overflow: hidden;
 }
 
@@ -162,7 +181,7 @@ button:hover:not(:disabled),
   padding: 12px 16px;
   cursor: pointer;
   list-style: none;
-  /* Remove default disclosure triangle on most browsers */
+  
   outline: none;
 }
 
@@ -178,7 +197,7 @@ button:hover:not(:disabled),
   flex-shrink: 0;
 }
 
-/* Summary content layout */
+
 .summary-content {
   display: flex;
   flex-direction: column;
@@ -187,7 +206,7 @@ button:hover:not(:disabled),
   gap: 4px;
 }
 
-/* Top row: nickname and optional PRIVATE badge */
+
 .summary-top {
   display: flex;
   align-items: center;
@@ -206,14 +225,14 @@ button:hover:not(:disabled),
 }
 
 .private-tag {
-  color: #ff5c5c;
+  color: #f39f9f;
   font-weight: 700;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-/* Second row: username link and region */
+
 .summary-second {
   display: flex;
   align-items: center;
@@ -223,7 +242,7 @@ button:hover:not(:disabled),
 }
 
 .username-link {
-  color: #4f7df3;
+  color: var(--accent-strong);
   text-decoration: underline;
   white-space: nowrap;
 }
@@ -231,14 +250,14 @@ button:hover:not(:disabled),
   text-decoration: none;
 }
 
-/* Region style: slightly smaller and muted */
+
 .region {
   font-size: 0.85rem;
-  color: rgba(230, 237, 243, 0.8);
+  color: var(--muted);
   white-space: nowrap;
 }
 
-/* Stats grid: evenly spaced values */
+
 .summary-stats {
   display: flex;
   flex-wrap: wrap;
@@ -255,20 +274,20 @@ button:hover:not(:disabled),
 
 .stat-label {
   font-size: 0.7rem;
-  color: rgba(230, 237, 243, 0.7);
+  color: var(--muted);
   text-transform: capitalize;
 }
 
 .stat-value {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #99b5ff;
+  color: var(--accent-strong);
 }
 
-/* Summary bio: allow up to three lines and fade overflow */
+
 .summary-bio {
   font-size: 0.8rem;
-  color: rgba(230, 237, 243, 0.8);
+  color: var(--muted);
   margin-top: 4px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -279,10 +298,10 @@ button:hover:not(:disabled),
 
 .follower-item .details {
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.02);
+  background: #050607;
   font-size: 0.85rem;
   line-height: 1.4;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border);
 }
 
 .follower-item .details p {
@@ -293,11 +312,43 @@ button:hover:not(:disabled),
   display: flex;
   gap: 16px;
   font-size: 0.9rem;
-  color: rgba(230, 237, 243, 0.7);
+  color: var(--muted);
 }
 
 code {
-  font-family: "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.9rem;
   word-break: break-all;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+button,
+.file-button,
+input,
+select {
+  touch-action: manipulation;
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 24px 16px 48px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button,
+  .file-button {
+    width: 100%;
+    justify-content: center;
+  }
 }
